@@ -1,5 +1,3 @@
-{"timestamp":"2026-11-16T02:53:50.309Z","checks":[{"service":"snippets-playwright-tests","status":"error","error":"HTTPError: Request failed with status code 403 rate limit exceeded: GET https://api.github.com/repos/tscircuit/snippets/commits/main/check-runs"}]}
-{"timestamp":"2026-11-16T03:08:24.857Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-11-16T03:21:25.673Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-11-16T03:38:40.704Z","checks":[{"service":"snippets-playwright-tests","status":"error","error":"HTTPError: Request failed with status code 403 rate limit exceeded: GET https://api.github.com/repos/tscircuit/snippets/commits/main/check-runs"}]}
 {"timestamp":"2026-11-16T03:46:10.429Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
@@ -1885,3 +1883,4 @@
 {"timestamp":"2026-11-30T02:36:32.093Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-11-30T02:43:42.640Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-11-30T02:52:41.951Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
+{"timestamp":"2026-11-30T03:09:02.591Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
