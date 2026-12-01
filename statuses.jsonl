@@ -1,6 +1,3 @@
-{"timestamp":"2026-11-17T03:18:16.690Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
-{"timestamp":"2026-11-17T03:27:38.441Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
-{"timestamp":"2026-11-17T03:36:25.196Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-11-17T03:43:38.104Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-11-17T03:52:31.591Z","checks":[{"service":"snippets-playwright-tests","status":"error","error":"Not all CI checks are passing"}]}
 {"timestamp":"2026-11-17T04:07:09.621Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
@@ -1896,3 +1893,4 @@
 {"timestamp":"2026-12-01T02:41:41.667Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
 {"timestamp":"2026-12-01T02:56:18.441Z","checks":[{"service":"snippets-playwright-tests","status":"error","error":"HTTPError: Request failed with status code 403 rate limit exceeded: GET https://api.github.com/repos/tscircuit/snippets/commits/main/check-runs"}]}
 {"timestamp":"2026-12-01T03:14:10.228Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
+{"timestamp":"2026-12-01T03:37:25.239Z","checks":[{"service":"snippets-playwright-tests","status":"ok"}]}
