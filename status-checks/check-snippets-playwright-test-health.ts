@@ -12,6 +12,18 @@ export const checkSnippetsPlaywrightTestHealth: HealthCheckFunction =
         })
         .json<{ check_runs: Array<{ status: string; conclusion: string }> }>()
 
+      if (
+        !Array.isArray(checksRes.check_runs) ||
+        checksRes.check_runs.length === 0
+      ) {
+        return {
+          ok: false,
+          error: {
+            message: "No CI check runs found",
+          },
+        }
+      }
+
       const allChecksComplete = checksRes.check_runs.every(
         (check) => check.status === "completed",
       )

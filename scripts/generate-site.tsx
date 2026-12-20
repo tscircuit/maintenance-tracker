@@ -19,10 +19,11 @@ async function generateSite() {
   const checks: StatusCheck[] = content
     .trim()
     .split("\n")
+    .filter(Boolean)
     .map((line) => JSON.parse(line))
     .filter((entry) => {
       const entryTime = new Date(entry.timestamp).getTime()
-      return now - entryTime <= TWO_WEEKS_MS
+      return !Number.isNaN(entryTime) && now - entryTime <= TWO_WEEKS_MS
     })
   log("processed %d status checks", checks.length)
 
@@ -56,7 +57,9 @@ async function generateSite() {
 
   log("calculating uptime percentages")
   const latestCheck = checks[checks.length - 1]
-  const services = latestCheck.checks.map((check) => check.service)
+  const services = latestCheck
+    ? latestCheck.checks.map((check) => check.service)
+    : []
   const uptimePercentages: { [key: string]: number } = {}
 
   for (const service of services) {

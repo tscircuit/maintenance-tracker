@@ -3,7 +3,9 @@ import { calculateUptime } from "../lib/calculate-uptime"
 
 export function StatusGrid({ checks }: { checks: StatusCheck[] }) {
   const latestCheck = checks[checks.length - 1]
-  const services = latestCheck.checks.map((check) => check.service)
+  const services = latestCheck
+    ? latestCheck.checks.map((check) => check.service)
+    : []
   console.log("rendering status grid...")
 
   return (

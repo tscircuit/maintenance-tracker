@@ -4,16 +4,19 @@ import { getOutages } from "../lib/get-outages"
 import type { StatusCheck } from "lib/types"
 
 export function UptimeGraph({ checks }: { checks: StatusCheck[] }) {
-  const services = checks[0].checks.map((check) => check.service)
+  const services = Array.from(
+    new Set(checks.flatMap((check) => check.checks.map((c) => c.service))),
+  )
 
-  // Create a map of hour strings to checks for efficient lookup
+  // Create a map of ISO UTC hour keys to checks for deterministic locale-independent sorting
   const hourChecksMap = new Map<string, StatusCheck[]>()
   const hours: string[] = []
 
   // Build the map and hours array in a single pass through checks
   for (const check of checks) {
     const date = new Date(check.timestamp)
-    const hourKey = `${date.toLocaleDateString()} ${date.getHours()}:00`
+    if (Number.isNaN(date.getTime())) continue
+    const hourKey = `${date.toISOString().slice(0, 13)}:00:00.000Z`
 
     if (!hourChecksMap.has(hourKey)) {
       hourChecksMap.set(hourKey, [])
@@ -22,8 +25,8 @@ export function UptimeGraph({ checks }: { checks: StatusCheck[] }) {
     hourChecksMap.get(hourKey)!.push(check)
   }
 
-  // Sort hours once
-  hours.sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+  // Sort ISO UTC hour strings chronologically
+  hours.sort()
 
   console.log("rendering uptime graph...", hours.length)
 
@@ -40,28 +43,38 @@ export function UptimeGraph({ checks }: { checks: StatusCheck[] }) {
                 const serviceChecks = hourChecks.flatMap((check) =>
                   check.checks.filter((c) => c.service === service),
                 )
+                const hasChecks = serviceChecks.length > 0
                 const hasError = serviceChecks.some(
                   (check) => check.status === "error",
                 )
-                const allErrors = serviceChecks.every(
-                  (check) => check.status === "error",
-                )
+                const allErrors =
+                  hasChecks &&
+                  serviceChecks.every((check) => check.status === "error")
 
                 return (
                   <div
                     key={hour}
                     className={`h-6 sm:h-8 min-w-[12px] ${
-                      allErrors
-                        ? "bg-red-200"
-                        : hasError
-                          ? "bg-yellow-200"
-                          : "bg-green-200"
+                      !hasChecks
+                        ? "bg-gray-200"
+                        : allErrors
+                          ? "bg-red-200"
+                          : hasError
+                            ? "bg-yellow-200"
+                            : "bg-green-200"
                     }`}
                     title={`${hour}\n${hourChecks
-                      .map(
-                        (check) =>
-                          `${new Date(check.timestamp).toLocaleString()}: ${check.checks.find((c) => c.service === service)?.status === "error" ? "Issues Detected" : "Operational"}`,
-                      )
+                      .map((check) => {
+                        const match = check.checks.find(
+                          (c) => c.service === service,
+                        )
+                        const label = !match
+                          ? "No Data"
+                          : match.status === "error"
+                            ? "Issues Detected"
+                            : "Operational"
+                        return `${new Date(check.timestamp).toLocaleString()}: ${label}`
+                      })
                       .join("\n")}`}
                   />
                 )

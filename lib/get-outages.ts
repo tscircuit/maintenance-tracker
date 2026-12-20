@@ -3,9 +3,10 @@ import type { Outage, StatusCheck } from "./types"
 export const getOutages = (checks: StatusCheck[]) => {
   const outages: Array<Outage> = []
 
-  // Group checks by service
+  // Group checks by service (skipping entries with invalid timestamps)
   const serviceChecks = new Map<string, StatusCheck[]>()
   for (const check of checks) {
+    if (Number.isNaN(new Date(check.timestamp).getTime())) continue
     for (const serviceCheck of check.checks) {
       if (!serviceChecks.has(serviceCheck.service)) {
         serviceChecks.set(serviceCheck.service, [])
