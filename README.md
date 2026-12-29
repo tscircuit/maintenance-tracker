@@ -8,6 +8,6 @@ awards
 
 | Service               | Current Status |
 | --------------------- | -------------- |
-| `snippets-playwright-tests` | ❌ TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch() |
+| `snippets-playwright-tests` | ✅ Operational |
 
 <!-- END_STATUS_TABLE -->
